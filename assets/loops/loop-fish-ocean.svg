@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" aria-hidden="true">
+  <!-- Wide canvas: slow shuttle swim + tail wag; transparent. -->
+  <defs>
+    <style><![CDATA[
+      .fish-root { animation: fishSwim 5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+      @keyframes fishSwim {
+        0%, 100% { transform: translateX(-70px) translateY(0); }
+        50% { transform: translateX(70px) translateY(-12px); }
+      }
+      .tail { transform-box: fill-box; transform-origin: 120px 0px; animation: tailWag 0.9s ease-in-out infinite; }
+      @keyframes tailWag {
+        0%, 100% { transform: rotate(-6deg); }
+        50% { transform: rotate(10deg); }
+      }
+      .fin { fill: #9EBDD4; stroke: #7FA8C4; stroke-width: 6; stroke-linejoin: round; opacity: 0.9; }
+    ]]></style>
+  </defs>
+  <g class="fish-root" transform="translate(600 200)">
+    <g class="tail">
+      <path d="M120 0 L220 -48 L220 48 Z" class="fin"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="140" ry="72" fill="#C5DCE8" stroke="#8EB4CC" stroke-width="10"/>
+    <path d="M-40 -20 Q-120 -60 -160 0 Q-120 60 -40 20" fill="none" stroke="#A8C4D8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="72" cy="-18" r="22" fill="#F8FBFD" stroke="#B8D4E8" stroke-width="6"/>
+    <circle cx="78" cy="-18" r="9" fill="#3A3F48"/>
+    <!-- tiny orange accent spot -->
+    <circle cx="-32" cy="22" r="14" fill="#E8A080" opacity="0.55"/>
+  </g>
+</svg>

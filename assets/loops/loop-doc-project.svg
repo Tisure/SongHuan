@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true">
+  <!-- Document character: soft open/close flap. -->
+  <defs>
+    <style><![CDATA[
+      .doc-sheet { fill: #F4FAFC; stroke: #A8C4D8; stroke-width: 12; stroke-linejoin: round; }
+      .doc-fold { fill: #DCEAF2; stroke: #8EB4CC; stroke-width: 10; }
+      .doc-face { transform-box: fill-box; transform-origin: 50% 65%; animation: docBreathe 2.6s ease-in-out infinite; }
+      @keyframes docBreathe {
+        0%, 100% { transform: scaleY(1) skewX(0deg); }
+        45% { transform: scaleY(0.9) skewX(-2.5deg); }
+        55% { transform: scaleY(0.88) skewX(2deg); }
+      }
+      .doc-flap { transform-box: fill-box; transform-origin: 0 0; animation: docFlap 2.6s ease-in-out infinite; }
+      @keyframes docFlap {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(-8deg); }
+      }
+    ]]></style>
+  </defs>
+  <g transform="translate(0 40)">
+    <!-- main page -->
+    <rect x="292" y="200" width="440" height="560" rx="36" class="doc-sheet"/>
+    <!-- corner fold (pivot top-left of page) -->
+    <g transform="translate(292 200)">
+      <g class="doc-flap">
+        <path d="M0 0 L128 0 L0 128 Z" class="doc-fold"/>
+      </g>
+    </g>
+    <!-- lines -->
+    <g opacity="0.45">
+      <rect x="360" y="420" width="300" height="14" rx="7" fill="#B8D4E8"/>
+      <rect x="360" y="460" width="260" height="14" rx="7" fill="#C5DCE8"/>
+      <rect x="360" y="500" width="220" height="14" rx="7" fill="#B8D4E8"/>
+    </g>
+    <!-- face on document -->
+    <g class="doc-face" transform="translate(512 320)">
+      <circle cx="-48" cy="0" r="28" fill="#F8FBFD" stroke="#8EB4CC" stroke-width="8"/>
+      <circle cx="-48" cy="0" r="11" fill="#3A3F48"/>
+      <circle cx="48" cy="0" r="28" fill="#F8FBFD" stroke="#8EB4CC" stroke-width="8"/>
+      <circle cx="48" cy="0" r="11" fill="#3A3F48"/>
+      <path d="M-36 48 Q0 78 36 48" fill="none" stroke="#7B62E0" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+    </g>
+  </g>
+</svg>

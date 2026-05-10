@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" aria-hidden="true">
+  <!-- Minimal 4-tone mascot inspired by opening cast; scale to any size (e.g. 3840px) losslessly. -->
+  <defs>
+    <style><![CDATA[
+      .gf-root { animation: gfFloat 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 70%; }
+      @keyframes gfFloat {
+        0%, 100% { transform: translateY(0) rotate(-1deg); }
+        50% { transform: translateY(-28px) rotate(1.2deg); }
+      }
+    ]]></style>
+  </defs>
+  <g class="gf-root" transform="translate(512 520)">
+    <!-- orange dome -->
+    <path d="M-200 40 Q-200 -80 -40 -80 Q120 -80 120 40 Z" fill="#E8A080" stroke="#C8886A" stroke-width="8" stroke-linejoin="round" opacity="0.92"/>
+    <!-- purple pillar -->
+    <rect x="-60" y="-320" width="140" height="360" rx="18" fill="#7B62E0" stroke="#5D4AB8" stroke-width="8" opacity="0.92"/>
+    <!-- black sliver -->
+    <rect x="100" y="-260" width="88" height="300" rx="12" fill="#3A3F48" stroke="#2A2E34" stroke-width="8" opacity="0.92"/>
+    <!-- yellow front -->
+    <rect x="40" y="-140" width="120" height="200" rx="60" fill="#DDD16F" stroke="#BFB24E" stroke-width="8" opacity="0.92"/>
+    <!-- simple eyes (white + dot) -->
+    <g transform="translate(-20 -200)">
+      <circle cx="0" cy="0" r="36" fill="#F4FAFC" stroke="#B8D4E8" style="stroke-width:6"/>
+      <circle cx="0" cy="0" r="14" fill="#3A3F48"/>
+    </g>
+    <g transform="translate(50 -200)">
+      <circle cx="0" cy="0" r="36" fill="#F4FAFC" stroke="#B8D4E8" style="stroke-width:6"/>
+      <circle cx="0" cy="0" r="14" fill="#3A3F48"/>
+    </g>
+  </g>
+</svg>
