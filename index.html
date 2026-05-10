@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HUD SYSTEM | SONG HUAN - AI PM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>宋欢个人简历</title>
   <style>
     :root{
       --body-bg: radial-gradient(circle at 20% 14%, #edf3f7 0%, #d8e3eb 52%, #c8d7e1 100%);
@@ -22,7 +22,8 @@
       --ui-radius: 20px;
     }
     *{margin:0;padding:0;box-sizing:border-box}
-    body{min-height:100vh;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--body-bg);color:var(--text-main);overflow-x:hidden}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{min-height:100vh;min-height:100dvh;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--body-bg);color:var(--text-main);overflow-x:hidden}
     .bg-layer{position:fixed;inset:0;z-index:-5;opacity:0;filter:var(--bg-filter);background:linear-gradient(180deg,rgba(210,222,231,.26),rgba(180,196,210,.28)),var(--bg-image) center/cover no-repeat;transition:opacity 1s ease-out}
     body.page-reveal .bg-layer{opacity:var(--bg-opacity)}
     .grid{position:fixed;inset:0;z-index:-3;opacity:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:30px 30px;transition:opacity .95s ease-out .1s}
@@ -130,13 +131,14 @@
     .boot-dot-pupil.boot-blink-farewell{animation:bootDotBlinkFarewell .24s ease-in-out both}
     @keyframes bootDotBlinkFarewell{0%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
     .boot-yellow-mouth{position:absolute;width:80px;height:4px;background:#2d2d2d;border-radius:999px;transition:left .1s ease-out,top .1s ease-out}
-    .theme-toggle{position:fixed;top:16px;right:16px;z-index:120;border:1px solid var(--toggle-border);background:var(--toggle-bg);color:var(--text-main);font-family:"Courier New",monospace;font-size:.78rem;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px var(--toggle-shadow);display:inline-flex;align-items:center;gap:8px;opacity:0;transform:translateY(-8px);transition:opacity .75s ease .2s,transform .75s cubic-bezier(.34,1.2,.64,1) .2s}
+    .theme-toggle{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:120;max-width:calc(100vw - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));border:1px solid var(--toggle-border);background:var(--toggle-bg);color:var(--text-main);font-family:"Courier New",monospace;font-size:clamp(.72rem,2.6vw,.78rem);padding:10px 14px;min-height:44px;border-radius:999px;cursor:pointer;box-shadow:0 6px 18px var(--toggle-shadow);display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;opacity:0;transform:translateY(-8px);transition:opacity .75s ease .2s,transform .75s cubic-bezier(.34,1.2,.64,1) .2s;-webkit-tap-highlight-color:transparent}
     body.page-reveal .theme-toggle{opacity:1;transform:translateY(0)}
     .theme-dot{width:10px;height:10px;border-radius:50%;border:1px solid rgba(255,255,255,.75);background:#a8bccd}
 
-    .hud-wrapper{max-width:min(1680px,calc(100vw - 40px));margin:0 auto;padding:var(--ui-pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ui-gap);align-items:stretch;position:relative;z-index:5;opacity:0;transform:translateY(22px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1)}
+    .hud-wrapper{max-width:min(1680px,calc(100vw - 40px));margin:0 auto;padding:var(--ui-pad);padding-left:max(var(--ui-pad),env(safe-area-inset-left,0px));padding-right:max(var(--ui-pad),env(safe-area-inset-right,0px));padding-bottom:max(var(--ui-pad),env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ui-gap);align-items:stretch;position:relative;z-index:5;opacity:0;transform:translateY(22px);transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1)}
     .hud-wrapper.is-visible{opacity:1;transform:translateY(0)}
-    header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;row-gap:10px;padding:12px var(--ui-pad);background:var(--header-bg);border-bottom:1px solid var(--hud-cyan);border-top:2px solid var(--hud-cyan-bright);font-family:"Courier New",monospace;font-size:clamp(.82rem,1.1vw,.92rem);border-radius:var(--ui-radius);box-shadow:0 8px 28px var(--panel-shadow)}
+    header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;row-gap:10px;column-gap:12px;padding:12px var(--ui-pad);background:var(--header-bg);border-bottom:1px solid var(--hud-cyan);border-top:2px solid var(--hud-cyan-bright);font-family:"Courier New",monospace;font-size:clamp(.78rem,2.4vw,.92rem);border-radius:var(--ui-radius);box-shadow:0 8px 28px var(--panel-shadow)}
+    header>div{min-width:0;word-break:break-word}
     .status-blink{color:var(--hud-green);animation:pulse 2s infinite}
     @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
     .hud-panel{background:var(--hud-panel-bg);border:1px solid var(--panel-border);border-left:3px solid var(--hud-cyan);border-radius:var(--ui-radius);padding:var(--ui-pad);backdrop-filter:blur(14px);box-shadow:0 12px 28px var(--panel-shadow);display:flex;flex-direction:column;gap:0;isolation:isolate}
@@ -163,7 +165,7 @@
     .hud-skill-bar{margin-bottom:14px}.skill-label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--text-sub);margin-bottom:5px;font-family:"Courier New",monospace}
     .skill-track{height:6px;background:var(--track-bg);border-radius:4px;overflow:hidden}.skill-fill{height:100%;background:var(--hud-cyan)}
     .project-card{border:1px solid var(--panel-border);border-left:2px solid var(--hud-green);border-radius:14px;padding:var(--ui-gap);margin-top:10px;background:var(--project-card-bg)}
-    .project-header{display:flex;justify-content:space-between;margin-bottom:10px}
+    .project-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
     .project-title{font-size:1.2rem;font-weight:700;color:var(--text-main)}.project-time{font-size:.8rem;color:var(--text-muted);font-family:"Courier New",monospace}
     .project-desc{color:var(--text-sub);font-size:.9rem;line-height:1.55;margin-bottom:10px}
     .data-tag{display:inline-block;background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border);border-radius:6px;font-size:.78rem;font-weight:600;font-family:"Courier New",monospace;padding:5px 10px;margin:0 6px 6px 0;vertical-align:middle}
@@ -180,7 +182,29 @@
     .resume-ul{margin:8px 0 0;padding-left:1.15rem;color:var(--text-sub);font-size:.84rem;line-height:1.68}
     .resume-ul li{margin-bottom:8px}
     .resume-meta{color:var(--text-muted);font-size:.8rem;font-family:"Courier New",monospace;margin-bottom:8px}
-    @media (max-width:1200px){.hud-wrapper{grid-template-columns:1fr;max-width:min(720px,100vw - 32px)}}
+    @media (min-width:900px) and (max-width:1199px){
+      .hud-wrapper{grid-template-columns:repeat(2,minmax(0,1fr));max-width:min(1040px,calc(100vw - 24px));align-items:stretch}
+      header{grid-column:1/-1}
+      .panel-left{grid-column:1;grid-row:2/4;align-self:stretch}
+      .panel-center{grid-column:2;grid-row:2}
+      .panel-right{grid-column:2;grid-row:3}
+    }
+    @media (max-width:899px){
+      .hud-wrapper{grid-template-columns:1fr;max-width:min(42rem,calc(100vw - 20px));align-items:start}
+      .hud-panel{height:auto;min-height:0}
+      .profile-name{font-size:clamp(1.75rem,7vw,2.5rem)}
+      .profile-photo{width:min(150px,42vw);height:min(150px,42vw)}
+      .project-title{font-size:clamp(1.05rem,4.2vw,1.2rem)}
+      .project-time{flex:1 1 100%}
+    }
+    @media (max-width:480px){
+      :root{--ui-pad:clamp(12px,4.2vw,18px);--ui-gap:clamp(11px,3.5vw,16px);--ui-radius:14px}
+      .hud-wrapper{max-width:100%;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+      header{padding:10px 12px;font-size:.74rem}
+      .resume-p,.resume-ul{font-size:clamp(.8rem,3.6vw,.88rem)}
+      .resume-ul li{margin-bottom:6px}
+      .corner-glyph{width:44px;height:44px;opacity:.18}
+    }
   </style>
 </head>
 <body>
